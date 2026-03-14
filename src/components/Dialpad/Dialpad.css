@@ -1,0 +1,96 @@
+.dialpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.dialpad-display {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+}
+
+.dialpad-display input {
+  width: 100%;
+  padding: 10px 36px 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #313244;
+  background: #181825;
+  color: #cdd6f4;
+  font-size: 1.2rem;
+  text-align: center;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.dialpad-display input:focus {
+  border-color: #89b4fa;
+}
+
+.dialpad-backspace {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #a6adc8;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.dialpad-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialpad-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.dialpad-key {
+  width: 64px;
+  height: 52px;
+  border: 1px solid #313244;
+  border-radius: 8px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.dialpad-key:hover {
+  background: #313244;
+}
+
+.dialpad-key:active {
+  background: #45475a;
+}
+
+.dialpad-call-btn {
+  margin-top: 8px;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  background: #a6e3a1;
+  color: #1e1e2e;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dialpad-call-btn:hover:not(:disabled) {
+  background: #94e2d5;
+}
+
+.dialpad-call-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

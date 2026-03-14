@@ -1,0 +1,340 @@
+/* ===========================================================
+   AgentStats Dashboard — Catppuccin Mocha
+   =========================================================== */
+
+.agent-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  background: #1e1e2e;
+  border-radius: 12px;
+  border: 1px solid #313244;
+}
+
+/* ---- Header ---- */
+.stats-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stats-title {
+  margin: 0;
+  font-size: 1rem;
+  color: #cdd6f4;
+}
+
+.stats-refresh {
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  border-radius: 6px;
+  border: 1px solid #45475a;
+  background: transparent;
+  color: #a6adc8;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.stats-refresh:hover:not(:disabled) {
+  background: #313244;
+  color: #cdd6f4;
+}
+
+.stats-refresh:disabled {
+  opacity: 0.4;
+}
+
+.stats-error {
+  font-size: 0.78rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(243, 139, 168, 0.12);
+  color: #f38ba8;
+  border: 1px solid rgba(243, 139, 168, 0.25);
+}
+
+/* ---- Agent identity banner ---- */
+.stats-agent-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: #181825;
+  border-radius: 8px;
+}
+
+.stats-status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stats-status-badge.stats-status-ready   { background: rgba(166, 227, 161, 0.2); color: #a6e3a1; }
+.stats-status-badge.stats-status-paused,
+.stats-status-badge.stats-status-break   { background: rgba(249, 226, 175, 0.2); color: #f9e2af; }
+.stats-status-badge.stats-status-not_ready { background: rgba(243, 139, 168, 0.2); color: #f38ba8; }
+.stats-status-badge.stats-status-in_call,
+.stats-status-badge.stats-status-incall  { background: rgba(137, 180, 250, 0.2); color: #89b4fa; }
+.stats-status-badge.stats-status-unknown { background: rgba(108, 112, 134, 0.2); color: #6c7086; }
+
+.stats-pause-code {
+  font-size: 0.7rem;
+  color: #f9e2af;
+  background: rgba(249, 226, 175, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.stats-agent-name {
+  font-size: 0.82rem;
+  color: #cdd6f4;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.stats-campaign {
+  font-size: 0.72rem;
+  color: #89b4fa;
+  background: rgba(137, 180, 250, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ---- KPI Grid ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #181825;
+  border-radius: 8px;
+  border-left: 3px solid;
+}
+
+.stat-icon {
+  font-size: 1.1rem;
+}
+
+.stat-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #cdd6f4;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  color: #6c7086;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Sections ---- */
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #181825;
+  border-radius: 8px;
+}
+
+.stats-section-title {
+  font-size: 0.7rem;
+  color: #6c7086;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-label {
+  font-size: 0.78rem;
+  color: #a6adc8;
+}
+
+.stats-value {
+  font-size: 0.82rem;
+  color: #cdd6f4;
+  font-weight: 500;
+}
+
+.stats-status {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.stats-status-ready { background: rgba(166, 227, 161, 0.18); color: #a6e3a1; }
+.stats-status-paused,
+.stats-status-break { background: rgba(148, 226, 213, 0.18); color: #94e2d5; }
+.stats-status-not_ready { background: rgba(249, 226, 175, 0.18); color: #f9e2af; }
+.stats-status-in_call,
+.stats-status-incall { background: rgba(137, 180, 250, 0.18); color: #89b4fa; }
+.stats-status-unknown { background: rgba(108, 112, 134, 0.18); color: #6c7086; }
+
+/* ---- Time distribution bar ---- */
+.time-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #313244;
+}
+
+.time-bar-seg {
+  transition: width 0.3s ease;
+}
+
+.time-bar-talk  { background: #a6e3a1; }
+.time-bar-pause { background: #f9e2af; }
+.time-bar-wait  { background: #cba6f7; }
+.time-bar-idle  { background: #585b70; }
+
+.time-bar-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tbl-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: #a6adc8;
+}
+
+.tbl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---- Outbound Activity Section ---- */
+.stats-outbound-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: #181825;
+  border-radius: 8px;
+  border: 1px solid rgba(116, 199, 236, 0.15);
+}
+
+.outbound-metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* SVG donut ring */
+.outbound-ring {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+}
+
+.outbound-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.outbound-ring-bg {
+  stroke: #313244;
+}
+
+.outbound-ring-fill {
+  stroke: #74c7ec;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.outbound-ring-num {
+  fill: #cdd6f4;
+  font-size: 10px;
+  font-weight: 800;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  text-anchor: middle;
+  dominant-baseline: auto;
+  transform: rotate(90deg);
+  transform-origin: 18px 18px;
+}
+
+.outbound-ring-label {
+  fill: #6c7086;
+  font-size: 4.5px;
+  text-anchor: middle;
+  dominant-baseline: auto;
+  transform: rotate(90deg);
+  transform-origin: 18px 18px;
+}
+
+/* Detail rows */
+.outbound-detail-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.outbound-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.outbound-detail-label {
+  font-size: 0.72rem;
+  color: #6c7086;
+}
+
+.outbound-detail-value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cdd6f4;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.outbound-highlight {
+  color: #74c7ec;
+  font-size: 0.9rem;
+}
+
+/* ---- Footer ---- */
+.stats-footer {
+  font-size: 0.68rem;
+  color: #585b70;
+  text-align: right;
+}

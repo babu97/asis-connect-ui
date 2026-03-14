@@ -1,0 +1,1 @@
+export { Dialpad } from './Dialpad';

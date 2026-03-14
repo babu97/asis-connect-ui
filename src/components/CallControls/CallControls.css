@@ -1,0 +1,195 @@
+.call-controls {
+  padding: 16px;
+  border-radius: 12px;
+  background: #1e1e2e;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.call-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.call-direction {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #313244;
+  color: #a6adc8;
+  text-transform: uppercase;
+}
+
+.call-number {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+.call-state {
+  font-size: 0.8rem;
+  color: #a6adc8;
+  text-transform: capitalize;
+}
+
+.call-timer {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1rem;
+  color: #f9e2af;
+}
+
+.call-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: 1px solid #313244;
+  border-radius: 6px;
+  background: #313244;
+  color: #cdd6f4;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #45475a;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-active {
+  background: #f9e2af;
+  color: #1e1e2e;
+  border-color: #f9e2af;
+}
+
+.btn-answer {
+  background: #a6e3a1;
+  color: #1e1e2e;
+  border-color: #a6e3a1;
+}
+
+.btn-answer:hover {
+  background: #94e2d5;
+}
+
+.btn-hangup {
+  background: #f38ba8;
+  color: #1e1e2e;
+  border-color: #f38ba8;
+}
+
+.btn-hangup:hover {
+  background: #eba0ac;
+}
+
+.transfer-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.transfer-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #313244;
+  background: #181825;
+  color: #cdd6f4;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.transfer-bar input:focus {
+  border-color: #89b4fa;
+}
+
+/* ---- SMS bar ---- */
+
+.sms-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #181825;
+  border: 1px solid #313244;
+  border-radius: 8px;
+}
+
+.sms-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sms-bar-to {
+  font-size: 0.78rem;
+  color: #a6adc8;
+}
+
+.sms-sent-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a6e3a1;
+}
+
+.sms-error-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f38ba8;
+}
+
+.sms-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #313244;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.sms-textarea:focus {
+  border-color: #89b4fa;
+}
+
+.sms-bar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sms-char-count {
+  font-size: 0.7rem;
+  color: #585b70;
+}
+
+.btn-sms-send {
+  background: #a6e3a1;
+  color: #1e1e2e;
+  border-color: #a6e3a1;
+  font-weight: 600;
+  padding: 8px 16px;
+}
+
+.btn-sms-send:hover:not(:disabled) {
+  background: #94e2d5;
+  border-color: #94e2d5;
+}

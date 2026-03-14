@@ -1,0 +1,207 @@
+/* ===========================================================
+   ScheduleCallback — Catppuccin Mocha
+   =========================================================== */
+
+.schedule-callback {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.scb-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.scb-header:hover {
+  background: #181825;
+}
+
+.scb-icon { font-size: 0.9rem; }
+
+.scb-title {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+.scb-chevron {
+  font-size: 0.7rem;
+  color: #6c7086;
+  transition: transform 0.2s ease;
+}
+
+.scb-chevron.scb-expanded {
+  transform: rotate(90deg);
+}
+
+/* ---- Form ---- */
+.scb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 14px 14px;
+}
+
+.scb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scb-row {
+  display: flex;
+  gap: 8px;
+}
+
+.scb-flex { flex: 1; }
+
+.scb-label {
+  font-size: 0.7rem;
+  color: #6c7086;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.scb-input,
+.scb-textarea {
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  border-radius: 6px;
+  border: 1px solid #45475a;
+  background: #181825;
+  color: #cdd6f4;
+  box-sizing: border-box;
+}
+
+.scb-input:focus,
+.scb-textarea:focus {
+  outline: none;
+  border-color: #89b4fa;
+}
+
+.scb-textarea {
+  resize: vertical;
+  min-height: 44px;
+}
+
+/* Color scheme fix for date/time inputs */
+.scb-input[type="date"],
+.scb-input[type="time"] {
+  color-scheme: dark;
+}
+
+/* ---- Radio group ---- */
+.scb-radio-group {
+  display: flex;
+  gap: 14px;
+}
+
+.scb-radio {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #a6adc8;
+  cursor: pointer;
+}
+
+.scb-radio input[type="radio"] {
+  accent-color: #89b4fa;
+}
+
+/* ---- Result message ---- */
+.scb-result {
+  font-size: 0.78rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.scb-success {
+  background: rgba(166, 227, 161, 0.12);
+  color: #a6e3a1;
+  border: 1px solid rgba(166, 227, 161, 0.25);
+}
+
+.scb-error {
+  background: rgba(243, 139, 168, 0.12);
+  color: #f38ba8;
+  border: 1px solid rgba(243, 139, 168, 0.25);
+}
+
+/* ---- Submit ---- */
+.scb-submit {
+  padding: 10px 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  background: #89b4fa;
+  color: #1e1e2e;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.scb-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.scb-submit:not(:disabled):hover {
+  opacity: 0.85;
+}
+
+/* ---- Callbacks list ---- */
+.scb-list {
+  padding: 0 14px 14px;
+  border-top: 1px solid #313244;
+}
+
+.scb-list-title {
+  margin: 10px 0 8px;
+  font-size: 0.76rem;
+  color: #6c7086;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.scb-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #313244;
+  font-size: 0.78rem;
+}
+
+.scb-item:last-child { border-bottom: none; }
+
+.scb-item-phone {
+  color: #cdd6f4;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.scb-item-date {
+  color: #89b4fa;
+}
+
+.scb-item-name {
+  color: #a6e3a1;
+  font-weight: 500;
+}
+
+.scb-item-notes {
+  color: #a6adc8;
+  width: 100%;
+  font-size: 0.74rem;
+}

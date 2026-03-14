@@ -1,0 +1,126 @@
+/* ===========================================================
+   CallNotes — Catppuccin Mocha
+   =========================================================== */
+
+.call-notes {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.cn-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.cn-header:hover {
+  background: #181825;
+}
+
+.cn-icon {
+  font-size: 0.9rem;
+}
+
+.cn-title {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+.cn-badge {
+  color: #89b4fa;
+  font-size: 0.6rem;
+}
+
+.cn-chevron {
+  font-size: 0.7rem;
+  color: #6c7086;
+  transition: transform 0.2s ease;
+}
+
+.cn-chevron.cn-expanded {
+  transform: rotate(90deg);
+}
+
+.cn-body {
+  padding: 0 14px 12px;
+  animation: cn-fade 0.2s ease;
+}
+
+@keyframes cn-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cn-textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  border-radius: 8px;
+  border: 1px solid #45475a;
+  background: #181825;
+  color: #cdd6f4;
+  resize: vertical;
+  box-sizing: border-box;
+  min-height: 80px;
+  max-height: 200px;
+}
+
+.cn-textarea::placeholder {
+  color: #6c7086;
+}
+
+.cn-textarea:focus {
+  outline: none;
+  border-color: #89b4fa;
+}
+
+.cn-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cn-char-count {
+  font-size: 0.68rem;
+  color: #585b70;
+}
+
+.cn-saved {
+  font-size: 0.72rem;
+  color: #a6e3a1;
+  animation: cn-fade 0.2s ease;
+}
+
+.cn-save-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #45475a;
+  background: #313244;
+  color: #cdd6f4;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cn-save-btn:hover:not(:disabled) {
+  background: #45475a;
+  border-color: #89b4fa;
+}
+
+.cn-save-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

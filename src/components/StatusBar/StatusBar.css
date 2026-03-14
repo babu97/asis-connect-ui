@@ -1,0 +1,131 @@
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: #11111b;
+  border-bottom: 1px solid #313244;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-left,
+.status-center,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #89b4fa;
+}
+
+.agent-id,
+.campaign {
+  font-size: 0.8rem;
+  color: #a6adc8;
+}
+
+.sip-indicator {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.sip-ok {
+  background: #a6e3a1;
+  color: #1e1e2e;
+}
+
+.sip-fail {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+.agent-status {
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.status-ready {
+  background: #a6e3a1;
+  color: #1e1e2e;
+}
+
+.status-not-ready {
+  background: #f9e2af;
+  color: #1e1e2e;
+}
+
+.status-in-call {
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+
+.status-wrap-up {
+  background: #cba6f7;
+  color: #1e1e2e;
+}
+
+.status-paused {
+  background: #fab387;
+  color: #1e1e2e;
+}
+
+.status-break {
+  background: #94e2d5;
+  color: #1e1e2e;
+}
+
+.status-logged-out {
+  background: #6c7086;
+  color: #cdd6f4;
+}
+
+.status-ringing {
+  background: #f9e2af;
+  color: #1e1e2e;
+  animation: pulse-ring 1s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.status-busy {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+.status-right select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #313244;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.logout-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #f38ba8;
+  color: #1e1e2e;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #eba0ac;
+}

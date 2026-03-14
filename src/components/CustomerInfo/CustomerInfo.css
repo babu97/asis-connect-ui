@@ -1,0 +1,119 @@
+/* ===========================================================
+   CustomerInfo Panel — Catppuccin Mocha
+   =========================================================== */
+
+.customer-info {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.ci-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.ci-header:hover {
+  background: #181825;
+}
+
+.ci-icon {
+  font-size: 0.9rem;
+}
+
+.ci-title {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+.ci-chevron {
+  font-size: 0.7rem;
+  color: #6c7086;
+  transition: transform 0.2s ease;
+}
+
+.ci-chevron.ci-expanded {
+  transform: rotate(90deg);
+}
+
+.ci-body {
+  padding: 0 14px 12px;
+  animation: ci-fade 0.2s ease;
+}
+
+@keyframes ci-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.ci-loading {
+  font-size: 0.78rem;
+  color: #6c7086;
+  padding: 8px 0;
+}
+
+.ci-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ci-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ci-label {
+  font-size: 0.72rem;
+  color: #6c7086;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.ci-value {
+  font-size: 0.82rem;
+  color: #cdd6f4;
+  text-align: right;
+  word-break: break-word;
+}
+
+.ci-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #313244;
+}
+
+.ci-comment-text {
+  font-size: 0.78rem;
+  color: #a6adc8;
+  line-height: 1.4;
+}
+
+.ci-not-found {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: #6c7086;
+  padding: 8px 0;
+}
+
+.ci-not-found strong {
+  color: #a6adc8;
+  font-family: monospace;
+}

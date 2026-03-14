@@ -1,0 +1,258 @@
+/* ── Login Panel ── */
+.login-panel {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 32px;
+  border-radius: 12px;
+  background: #1e1e2e;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.login-panel h2 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  color: #cdd6f4;
+}
+
+.login-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.85rem;
+  color: #6c7086;
+}
+
+/* ── Step indicator ── */
+.login-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.login-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.4;
+  transition: opacity 0.25s;
+}
+.login-step.active { opacity: 1; }
+.login-step.done   { opacity: 0.7; }
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #313244;
+  color: #cdd6f4;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.login-step.active .step-num { background: #89b4fa; color: #1e1e2e; }
+.login-step.done   .step-num { background: #a6e3a1; color: #1e1e2e; }
+
+.step-label {
+  font-size: 0.78rem;
+  color: #a6adc8;
+}
+
+.step-connector {
+  width: 36px;
+  height: 2px;
+  background: #313244;
+  margin: 0 10px;
+  border-radius: 1px;
+}
+
+/* ── Form ── */
+.login-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-panel label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 0.8rem;
+  color: #a6adc8;
+  gap: 4px;
+}
+
+.login-panel input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #313244;
+  background: #181825;
+  color: #cdd6f4;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-panel input:focus {
+  border-color: #89b4fa;
+}
+
+.login-panel form > button[type="submit"] {
+  margin-top: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #89b4fa;
+  color: #1e1e2e;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-panel form > button[type="submit"]:hover:not(:disabled) {
+  background: #74c7ec;
+}
+
+.login-panel form > button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Error / mic warning ── */
+.login-error {
+  margin-top: 16px;
+  color: #f38ba8;
+  font-size: 0.85rem;
+}
+
+.login-mic-warning {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(243, 139, 168, 0.12);
+  border: 1px solid rgba(243, 139, 168, 0.3);
+  color: #f38ba8;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ── Campaign picker header ── */
+.campaign-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.back-btn {
+  padding: 6px 12px;
+  border: 1px solid #313244;
+  border-radius: 6px;
+  background: transparent;
+  color: #89b4fa;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.back-btn:hover {
+  background: rgba(137, 180, 250, 0.1);
+}
+
+.campaign-agent-badge {
+  font-size: 0.8rem;
+  color: #a6adc8;
+  background: #313244;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* ── Campaign search ── */
+.campaign-search {
+  margin-top: 4px;
+}
+
+/* ── Campaign card list ── */
+.campaign-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.campaign-list::-webkit-scrollbar { width: 4px; }
+.campaign-list::-webkit-scrollbar-thumb {
+  background: #45475a;
+  border-radius: 2px;
+}
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid #313244;
+  border-radius: 8px;
+  background: #181825;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-align: left;
+  color: #cdd6f4;
+  font-size: 0.9rem;
+  width: 100%;
+}
+.campaign-card:hover {
+  border-color: #89b4fa;
+  background: rgba(137, 180, 250, 0.06);
+}
+.campaign-card.selected {
+  border-color: #89b4fa;
+  background: rgba(137, 180, 250, 0.12);
+}
+
+.campaign-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.campaign-card-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.campaign-check {
+  color: #a6e3a1;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.campaign-card-meta {
+  display: flex;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: #6c7086;
+}
+
+.campaign-card-id {
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.campaign-card-dial {
+  background: #313244;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+}
+
+.campaign-empty {
+  text-align: center;
+  color: #6c7086;
+  font-size: 0.82rem;
+  padding: 20px 0;
+}

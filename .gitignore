@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
