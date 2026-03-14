@@ -1,0 +1,75 @@
+.campaign-card {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.campaign-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+.campaign-vd-id {
+  font-size: 0.78rem;
+  color: #6c7086;
+  margin-top: 2px;
+}
+
+.campaign-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-badge {
+  padding: 3px 10px;
+  background: rgba(137, 180, 250, 0.12);
+  color: #89b4fa;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mode-ratio {
+  font-size: 0.8rem;
+  color: #a6adc8;
+}
+
+.mode-description {
+  font-size: 0.8rem;
+  color: #6c7086;
+}
+
+.mode-editor {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px;
+  background: #181825;
+  border-radius: 8px;
+}
+
+.mode-editor select {
+  flex: 1;
+  min-width: 200px;
+}
+
+.loading-state {
+  color: #a6adc8;
+  padding: 20px;
+  text-align: center;
+}
