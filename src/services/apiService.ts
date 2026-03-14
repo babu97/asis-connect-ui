@@ -287,6 +287,20 @@ class ApiService {
     }
   }
 
+  // ---- Voicemail Drop ----
+
+  async dropVoicemail(templateId?: number, audioUrl?: string): Promise<ApiResponse> {
+    try {
+      const { data } = await this.client.post<ApiResponse>('/api/call/voicemail-drop', {
+        templateId,
+        audioUrl,
+      });
+      return data;
+    } catch (err) {
+      return { success: false, error: String(err) };
+    }
+  }
+
   // ---- Health ----
 
   async ping(): Promise<boolean> {

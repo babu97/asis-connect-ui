@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { usePhone } from '../../hooks';
 import { apiService } from '../../services';
+import { VoicemailDrop } from '../VoicemailDrop';
 import './CallControls.css';
 
 export function CallControls() {
@@ -86,6 +87,7 @@ export function CallControls() {
             >
               SMS
             </button>
+            <VoicemailDrop />
           </>
         )}
 

@@ -51,6 +51,12 @@ export function AdminLayout() {
             </NavLink>
           )}
 
+          {isManager && (
+            <NavLink to="/admin/voicemail" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+              <span className="nav-icon">📨</span> Voicemail
+            </NavLink>
+          )}
+
           <div className="nav-divider" />
 
           <NavLink to="/dialer" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>

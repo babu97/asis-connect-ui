@@ -305,6 +305,40 @@ class TenantApiService {
     }
   }
 
+  // ── Voicemail Templates ───────────────────────────────────
+
+  async listVoicemailTemplates(): Promise<ApiResponse<{ templates: any[] }>> {
+    try {
+      const { data } = await this.client.get<ApiResponse<{ templates: any[] }>>('/api/tenant/voicemail-templates');
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async createVoicemailTemplate(payload: {
+    name: string;
+    file_url: string;
+    file_name?: string;
+    duration_secs?: number;
+  }): Promise<ApiResponse<any>> {
+    try {
+      const { data } = await this.client.post<ApiResponse<any>>('/api/tenant/voicemail-templates', payload);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async deleteVoicemailTemplate(id: number): Promise<ApiResponse> {
+    try {
+      const { data } = await this.client.delete<ApiResponse>(`/api/tenant/voicemail-templates/${id}`);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
   // ── Tenant info ───────────────────────────────────────────
 
   async getTenantInfo(): Promise<ApiResponse<any>> {

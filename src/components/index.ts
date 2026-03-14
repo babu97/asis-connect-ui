@@ -11,3 +11,4 @@ export { CustomerInfo } from './CustomerInfo';
 export { CallNotes } from './CallNotes';
 export { ScheduleCallback } from './ScheduleCallback';
 export { AgentStats } from './AgentStats';
+export { VoicemailDrop } from './VoicemailDrop';
