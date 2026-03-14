@@ -1,0 +1,79 @@
+.queue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.queue-card {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.queue-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.queue-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+.queue-vd-id {
+  font-size: 0.75rem;
+  color: #6c7086;
+  margin-top: 2px;
+}
+
+.queue-stats {
+  display: flex;
+  border: 1px solid #313244;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.queue-stat {
+  flex: 1;
+  text-align: center;
+  padding: 10px 6px;
+  border-right: 1px solid #313244;
+}
+
+.queue-stat:last-child {
+  border-right: none;
+}
+
+.queue-stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #585b70;
+}
+
+.stat-busy {
+  color: #f9e2af;
+}
+
+.stat-ready {
+  color: #a6e3a1;
+}
+
+.queue-stat-label {
+  font-size: 0.7rem;
+  color: #6c7086;
+  margin-top: 2px;
+}
+
+.queue-settings {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: #585b70;
+  flex-wrap: wrap;
+}

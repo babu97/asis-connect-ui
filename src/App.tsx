@@ -31,6 +31,8 @@ import {
   UserManagement,
   CampaignManagement,
   LeadManagement,
+  QueueManagement,
+  IVRMenus,
 } from './pages';
 import './App.css';
 
@@ -265,6 +267,8 @@ export default function App() {
         <Route path="leads" element={<LeadManagement />} />
         <Route path="users" element={<UserManagement />} />
         <Route path="campaigns" element={<CampaignManagement />} />
+        <Route path="queues" element={<QueueManagement />} />
+        <Route path="ivr" element={<IVRMenus />} />
       </Route>
 
       {/* Dialer — also auth-guarded */}

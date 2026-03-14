@@ -1,0 +1,1 @@
+export { IVRMenus } from './IVRMenus';

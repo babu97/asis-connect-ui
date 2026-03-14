@@ -305,6 +305,97 @@ class TenantApiService {
     }
   }
 
+  // ── Queues (Inbound ACD) ─────────────────────────────────
+
+  async listQueues(): Promise<ApiResponse<{ queues: any[] }>> {
+    try {
+      const { data } = await this.client.get<ApiResponse<{ queues: any[] }>>('/api/tenant/queues');
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async createQueue(payload: {
+    name: string;
+    vicidial_campaign_id?: string;
+    max_wait_secs?: number;
+    overflow_dest?: string;
+  }): Promise<ApiResponse<any>> {
+    try {
+      const { data } = await this.client.post<ApiResponse<any>>('/api/tenant/queues', payload);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async getQueueStatus(queueId: number): Promise<ApiResponse<{ depth: number; avg_wait_secs: number; agents_ready: number }>> {
+    try {
+      const { data } = await this.client.get<ApiResponse<any>>(`/api/tenant/queues/${queueId}/status`);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async deleteQueue(queueId: number): Promise<ApiResponse> {
+    try {
+      const { data } = await this.client.delete<ApiResponse>(`/api/tenant/queues/${queueId}`);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  // ── IVR Menus ─────────────────────────────────────────────
+
+  async listIvrMenus(): Promise<ApiResponse<{ menus: any[] }>> {
+    try {
+      const { data } = await this.client.get<ApiResponse<{ menus: any[] }>>('/api/tenant/ivr-menus');
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async createIvrMenu(payload: {
+    name: string;
+    greeting_url?: string;
+    timeout_secs?: number;
+    max_retries?: number;
+  }): Promise<ApiResponse<any>> {
+    try {
+      const { data } = await this.client.post<ApiResponse<any>>('/api/tenant/ivr-menus', payload);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async setIvrOption(menuId: number, payload: {
+    digit: string;
+    dest_type: string;
+    dest_value: string;
+    label?: string;
+  }): Promise<ApiResponse<any>> {
+    try {
+      const { data } = await this.client.put<ApiResponse<any>>(`/api/tenant/ivr-menus/${menuId}/options`, payload);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async deleteIvrMenu(menuId: number): Promise<ApiResponse> {
+    try {
+      const { data } = await this.client.delete<ApiResponse>(`/api/tenant/ivr-menus/${menuId}`);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
   // ── Tenant info ───────────────────────────────────────────
 
   async getTenantInfo(): Promise<ApiResponse<any>> {
