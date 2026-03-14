@@ -16,6 +16,8 @@ export function CallControls() {
   const [smsText, setSmsText] = useState('');
   const [smsSending, setSmsSending] = useState(false);
   const [smsResult, setSmsResult] = useState<'sent' | 'error' | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingLoading, setRecordingLoading] = useState(false);
 
   if (!currentCall) return null;
 
@@ -25,6 +27,18 @@ export function CallControls() {
       setTransferDest('');
       setShowTransfer(false);
     }
+  };
+
+  const handleToggleRecording = async () => {
+    setRecordingLoading(true);
+    if (isRecording) {
+      await apiService.stopRecording();
+      setIsRecording(false);
+    } else {
+      await apiService.startRecording();
+      setIsRecording(true);
+    }
+    setRecordingLoading(false);
   };
 
   const handleSendSms = async () => {
@@ -85,6 +99,14 @@ export function CallControls() {
               onClick={() => { setShowSms(!showSms); setShowTransfer(false); }}
             >
               SMS
+            </button>
+            <button
+              className={`btn ${isRecording ? 'btn-recording' : ''}`}
+              onClick={handleToggleRecording}
+              disabled={recordingLoading || currentCall.isOnHold}
+              title={isRecording ? 'Stop recording' : 'Start recording'}
+            >
+              {recordingLoading ? '…' : isRecording ? '⏹ Recording' : '⏺ Record'}
             </button>
           </>
         )}

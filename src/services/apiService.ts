@@ -287,6 +287,35 @@ class ApiService {
     }
   }
 
+  // ---- Recording ----
+
+  async startRecording(): Promise<ApiResponse> {
+    try {
+      const { data } = await this.client.post<ApiResponse>('/api/call/recording', { action: 'START' });
+      return data;
+    } catch (err) {
+      return { success: false, error: String(err) };
+    }
+  }
+
+  async stopRecording(): Promise<ApiResponse<{ filename: string }>> {
+    try {
+      const { data } = await this.client.post<ApiResponse<{ filename: string }>>('/api/call/recording', { action: 'STOP' });
+      return data;
+    } catch (err) {
+      return { success: false, error: String(err) };
+    }
+  }
+
+  async getRecordingStatus(): Promise<ApiResponse<{ recording: boolean }>> {
+    try {
+      const { data } = await this.client.get<ApiResponse<{ recording: boolean }>>('/api/call/recording/status');
+      return data;
+    } catch (err) {
+      return { success: false, error: String(err) };
+    }
+  }
+
   // ---- Health ----
 
   async ping(): Promise<boolean> {
