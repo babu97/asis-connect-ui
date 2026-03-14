@@ -4,3 +4,4 @@ export { Dashboard } from './Dashboard';
 export { UserManagement } from './UserManagement';
 export { CampaignManagement } from './CampaignManagement';
 export { LeadManagement } from './LeadManagement';
+export { DialingCampaigns } from './DialingCampaigns';

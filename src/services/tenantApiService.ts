@@ -305,6 +305,53 @@ class TenantApiService {
     }
   }
 
+  // ── Campaign Management (dialing modes) ──────────────────
+
+  async listCampaigns(): Promise<ApiResponse<{ campaigns: any[] }>> {
+    try {
+      const { data } = await this.client.get<ApiResponse<{ campaigns: any[] }>>('/api/tenant/campaigns');
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async createCampaign(payload: {
+    name: string;
+    vicidial_campaign_id?: string;
+    dialing_mode?: string;
+    dial_ratio?: number;
+    amd_enabled?: boolean;
+  }): Promise<ApiResponse<any>> {
+    try {
+      const { data } = await this.client.post<ApiResponse<any>>('/api/tenant/campaigns', payload);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async setDialingMode(campaignId: number, mode: string, dialRatio?: number, amdEnabled?: boolean): Promise<ApiResponse<any>> {
+    try {
+      const { data } = await this.client.put<ApiResponse<any>>(
+        `/api/tenant/campaigns/${campaignId}/dialing-mode`,
+        { dialing_mode: mode, dial_ratio: dialRatio, amd_enabled: amdEnabled },
+      );
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
+  async deleteCampaign(campaignId: number): Promise<ApiResponse> {
+    try {
+      const { data } = await this.client.delete<ApiResponse>(`/api/tenant/campaigns/${campaignId}`);
+      return data;
+    } catch (err: any) {
+      return { success: false, error: err?.response?.data?.error || String(err) };
+    }
+  }
+
   // ── Tenant info ───────────────────────────────────────────
 
   async getTenantInfo(): Promise<ApiResponse<any>> {
